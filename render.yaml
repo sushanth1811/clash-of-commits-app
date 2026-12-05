@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: flowbalance-pipeline-kingdom
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: DB_PATH
+        value: ./data/flowbalance.sqlite
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MQTT_ENABLED
+        value: "false"
+      - key: DEVICE_API_KEY
+        value: flowbalance-esp32-key-01

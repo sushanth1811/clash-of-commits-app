@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#213B18] text-[#2A1D12] font-sans;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm wood & parchment game scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2b1b0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8c5a2b;
+  border-radius: 999px;
+  border: 2px solid #2b1b0e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c98f1b;
+}
+
+@keyframes pipe-flow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes raid-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+.animate-pipe-flow {
+  stroke-dasharray: 9 9;
+  animation: pipe-flow 1.05s linear infinite;
+}
+
+.animate-pipe-flow-fast {
+  stroke-dasharray: 10 8;
+  animation: pipe-flow 0.45s linear infinite;
+}
+
+.animate-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheel-spin 4s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3.4s ease-in-out infinite;
+}
+
+.animate-raid-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: raid-pulse 1.3s ease-in-out infinite;
+}
+
+/* Game-style tactile panel */
+.kingdom-card {
+  @apply rounded-2xl border-2 border-[#7D5128] bg-[#FBF3DF] shadow-game;
+}
+
+.kingdom-inset {
+  @apply rounded-xl border border-[#D9C08C] bg-[#EFE0BC]/75;
+}
+
+.kingdom-wood-bar {
+  @apply border-[#7D5128] bg-gradient-to-b from-[#5A3B1F] to-[#3B2411] text-[#FBF3DF];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pipe-flow,
+  .animate-pipe-flow-fast,
+  .animate-wheel-spin,
+  .animate-float-gentle,
+  .animate-raid-pulse,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
